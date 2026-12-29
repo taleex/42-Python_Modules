@@ -6,12 +6,10 @@ class Plant:
         self.plant_age = plant_age
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 1)}cm, {self.plant_age}"
-              " days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.plant_age} days old")
 
     def grow(self) -> None:
         self.height += 0.8
-        self.show()
 
     def age(self) -> None:
         self.plant_age += 1
@@ -26,5 +24,6 @@ if __name__ == "__main__":
         print(f"=== Day {i} ===")
         plant.age()
         plant.grow()
+        plant.show()
     print("Growth this week: "
           f"{round(plant.height - initial_size, 1)}cm")

@@ -9,14 +9,14 @@ class Plant:
             print(f"{self._name}: Error, height can't be negative\n"
                   "Height update rejected")
         if plant_age >= 0:
-            self._plant_age = plant_age
+            self._age = plant_age
         else:
-            self._plant_age = 0
+            self._age = 0
             print(f"{self._name}: Error, age can't be negative\n"
                   "Age update rejected")
 
     def show(self) -> None:
-        print(f"{self._name}: {round(self._height, 1)}cm, {self._plant_age}"
+        print(f"{self._name}: {round(self._height, 1)}cm, {self._age}"
               " days old")
 
     def grow(self) -> None:
@@ -24,10 +24,10 @@ class Plant:
         self.show()
 
     def age(self) -> None:
-        self._plant_age += 1
+        self._age += 1
 
     def get_age(self) -> int:
-        return self._plant_age
+        return self._age
 
     def get_height(self) -> float:
         return self._height
@@ -42,8 +42,8 @@ class Plant:
 
     def set_age(self, plant_age: int) -> None:
         if plant_age >= 0:
-            self._plant_age = plant_age
-            print(f"Age updated: {self._plant_age} days")
+            self._age = plant_age
+            print(f"Age updated: {self._age} days")
         else:
             print(f"{self._name}: Error, age can't be negative\n"
                   "Age update rejected")
