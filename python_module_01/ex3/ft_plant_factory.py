@@ -10,7 +10,6 @@ class Plant:
 
     def grow(self) -> None:
         self.height += 0.8
-        self.show()
 
     def age(self) -> None:
         self.plant_age += 1
