@@ -149,7 +149,15 @@ class Seed(Flower):
 
     def show(self) -> None:
         super().show()
-        print(f"Seeds: {self.seeds}")
+        print(f" Seeds: {self.seeds}")
+
+    def grow(self, n: int) -> None:
+        super().grow()
+        self._height += n
+
+    def age(self, n: int) -> None:
+        super().age()
+        self._age += n
 
 
 if __name__ == "__main__":
@@ -191,6 +199,8 @@ if __name__ == "__main__":
     sunflower.age(20)
     sunflower.bloom()
     sunflower.show()
+    print("[statistics for Sunflower]")
+    sunflower.show_stats()
     print()
 
     print("=== Anonymous")
