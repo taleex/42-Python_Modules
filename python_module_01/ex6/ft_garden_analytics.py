@@ -17,15 +17,15 @@ class Plant:
             self._age = plant_age
 
     def show(self) -> None:
-        self.stats.show += 1
+        self.stats._show += 1
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self) -> None:
-        self.stats.grow += 1
+        self.stats._grow += 1
         self._height += 0.8
 
     def age(self) -> None:
-        self.stats.age += 1
+        self.stats._age += 1
         self._age += 1
 
     def get_age(self) -> int:
@@ -54,22 +54,20 @@ class Plant:
     def is_older(age: int) -> None:
         print(f"Is {age} days more than a year? -> {age > 365}")
 
-    def show_stats(self) -> None:
-        self.stats.show_stats()
-
     @classmethod
-    def anonymous(cls):
+    def anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
     class plant_stats:
 
         def __init__(self) -> None:
-            self.grow = 0
-            self.age = 0
-            self.show = 0
+            self._grow = 0
+            self._age = 0
+            self._show = 0
 
         def show_stats(self) -> None:
-            print(f"Stats: {self.grow} grow, {self.age} age, {self.show} show")
+            print(f"Stats: {self._grow} grow, {self._age} age, "
+                  f"{self._show} show")
 
 
 class Flower(Plant):
@@ -105,7 +103,7 @@ class Tree(Plant):
         print(f" Trunk diameter: {self._trunk_diameter}cm")
 
     def produce_shade(self) -> None:
-        self.stats.shade += 1
+        self.stats._shade += 1
         print(f"Tree {self._name} now produces a shade of {self._height}cm"
               f" long and {self._trunk_diameter}cm wide.")
 
@@ -113,11 +111,11 @@ class Tree(Plant):
 
         def __init__(self) -> None:
             super().__init__()
-            self.shade = 0
+            self._shade = 0
 
         def show_stats(self) -> None:
             super().show_stats()
-            print(f" {self.shade} shade")
+            print(f" {self._shade} shade")
 
 
 class Vegetable(Plant):
@@ -145,19 +143,27 @@ class Vegetable(Plant):
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age, color)
-        self.seeds = 0
+        self._seeds = 0
 
     def show(self) -> None:
         super().show()
-        print(f" Seeds: {self.seeds}")
+        print(f" Seeds: {self._seeds}")
 
-    def grow(self, n: int) -> None:
+    def grow(self, n: int = 1) -> None:
         super().grow()
         self._height += n
 
-    def age(self, n: int) -> None:
+    def age(self, n: int = 1) -> None:
         super().age()
         self._age += n
+
+    def bloom(self) -> None:
+        super().bloom()
+        self._seeds += 42
+
+
+def show_stats(plant: Plant) -> None:
+    plant.stats.show_stats()
 
 
 if __name__ == "__main__":
@@ -171,24 +177,24 @@ if __name__ == "__main__":
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
     print("[statistics for Rose]")
-    rose.stats.show_stats()
+    show_stats(rose)
     print("[asking the rose to grow and bloom]")
     rose.grow()
     rose.bloom()
     rose.show()
     print("[statistics for Rose]")
-    rose.stats.show_stats()
+    show_stats(rose)
     print()
 
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     print("[statistics for Oak]")
-    oak.stats.show_stats()
+    show_stats(oak)
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
-    oak.stats.show_stats()
+    show_stats(oak)
     print()
 
     print("=== Seed")
@@ -196,15 +202,15 @@ if __name__ == "__main__":
     sunflower.show()
     print("[make sunflower grow, age and bloom]")
     sunflower.grow(30)
-    sunflower.age(20)
+    sunflower.age(19)
     sunflower.bloom()
     sunflower.show()
     print("[statistics for Sunflower]")
-    sunflower.show_stats()
+    show_stats(sunflower)
     print()
 
     print("=== Anonymous")
     anonymous = Plant.anonymous()
     anonymous.show()
     print("[statistics for Unknown plant]")
-    anonymous.show_stats()
+    show_stats(anonymous)
