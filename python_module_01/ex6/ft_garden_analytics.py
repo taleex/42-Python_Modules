@@ -22,7 +22,7 @@ class Plant:
 
     def grow(self) -> None:
         self.stats._grow += 1
-        self._height += 0.8
+        self._height += 8.0
 
     def age(self) -> None:
         self.stats._age += 1
@@ -201,7 +201,7 @@ if __name__ == "__main__":
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
     sunflower.show()
     print("[make sunflower grow, age and bloom]")
-    sunflower.grow(30)
+    sunflower.grow(22)
     sunflower.age(19)
     sunflower.bloom()
     sunflower.show()
