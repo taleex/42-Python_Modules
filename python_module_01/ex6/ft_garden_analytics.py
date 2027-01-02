@@ -54,6 +54,13 @@ class Plant:
     def is_older(age: int) -> None:
         print(f"Is {age} days more than a year? -> {age > 365}")
 
+    def show_stats(self) -> None:
+        self.stats.show_stats()
+
+    @classmethod
+    def anonymous(cls):
+        return cls("Unknown plant", 0.0, 0)
+
     class plant_stats:
 
         def __init__(self) -> None:
@@ -84,6 +91,9 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+
+    stats: "tree_stats"
+
     def __init__(self, name: str, height: float, age: int,
                  trunk_diameter: float) -> None:
         super().__init__(name, height, age)
@@ -101,13 +111,13 @@ class Tree(Plant):
 
     class tree_stats(Plant.plant_stats):
 
-        def __init__(self):
+        def __init__(self) -> None:
             super().__init__()
             self.shade = 0
 
-        def show_stats(self):
+        def show_stats(self) -> None:
             super().show_stats()
-            print(f"{self.shade} shade")
+            print(f" {self.shade} shade")
 
 
 class Vegetable(Plant):
@@ -133,8 +143,13 @@ class Vegetable(Plant):
 
 
 class Seed(Flower):
-    def __init__(self, name, height, age, color):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age, color)
+        self.seeds = 0
+
+    def show(self) -> None:
+        super().show()
+        print(f"Seeds: {self.seeds}")
 
 
 if __name__ == "__main__":
@@ -143,6 +158,7 @@ if __name__ == "__main__":
     Plant.is_older(30)
     Plant.is_older(400)
     print()
+
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
@@ -155,6 +171,7 @@ if __name__ == "__main__":
     print("[statistics for Rose]")
     rose.stats.show_stats()
     print()
+
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
@@ -165,4 +182,19 @@ if __name__ == "__main__":
     print("[statistics for Oak]")
     oak.stats.show_stats()
     print()
+
     print("=== Seed")
+    sunflower = Seed("Sunflower", 80.0, 45, "yellow")
+    sunflower.show()
+    print("[make sunflower grow, age and bloom]")
+    sunflower.grow(30)
+    sunflower.age(20)
+    sunflower.bloom()
+    sunflower.show()
+    print()
+
+    print("=== Anonymous")
+    anonymous = Plant.anonymous()
+    anonymous.show()
+    print("[statistics for Unknown plant]")
+    anonymous.show_stats()
