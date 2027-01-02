@@ -5,5 +5,7 @@ if __name__ == "__main__":
     age = "30 days"
 
     print("=== Welcome to My Garden ===")
-    print(f"Plant: {name}\nHeight: {height}\nAge: {age}\n")
+    print(f"Plant: {name}")
+    print(f"Height: {height}")
+    print(f"Age: {age}")
     print("=== End of Program ===")
